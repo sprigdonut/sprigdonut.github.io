@@ -185,12 +185,6 @@ a {
     width: 52%;
     height: 20rem;
 }
-.inset {
-    border-top: 2px solid var(--black);
-    border-left: 2px solid var(--black);
-    border-right: 2px solid var(--white);
-    border-bottom: 2px solid var(--white);
-}
 .special-game-image {
     object-fit: cover;
     width: 40%;
