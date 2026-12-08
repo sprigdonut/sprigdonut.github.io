@@ -17,7 +17,7 @@
             <div class="intro">
                 <h1>Hi, I'm Kevin, a game programmer!</h3>
                 <p>I've worked on many game projects, usually as a gameplay engineer and sometimes a technical designer.</p>
-                <p>Here you can see a few of the projects I've worked on!</p>
+                <p>My favorite thing to work on is combat systems! Here you can see a few of the projects I've worked on.</p>
                 <p>You can also check out my itch page with the button below!</p>
                 <a class="button" href="https://highonsucrose.itch.io/">Itch</a>
             </div>
@@ -30,13 +30,34 @@
                 <a class="card-x">X</a>
             </div>
             <div class="card-content">
-                <image class="game-image inset" src="images/dungeon_dilemma.png"></image>
+                <image class="special-game-image inset" src="images/dungeon_dilemma.png"></image>
                 <p>Role: Programming Lead</p>
                 <p>Dungeon Dilemma is a multiplayer roguelite dungeon party game where challengers beat the dungeon while it is being built!</p>
-                <p>As programming lead, I designed the code architecture along with the designers, managed tasks and meetings, and organized the team. Personally, I was responsible for the combat system, which is flexible and allows for abilities, items, and more to be handled while being synced across all players. The combat system comes with a wrapper API that allows other systems/programmers to easily interact with it without having to understand the system as a whole. Its modularity and data driven format also allows designers to add new combat abilities with minimal code.</p>
+                <p>As programming lead, I designed the code architecture along with the designers, managed tasks and meetings, and organized the team. But most importantly, I worked on the combat system!</p>
+                <image class="game-image inset" src="images/dungeon_dilemma_2.png"></image>
+                <p>Dungeon Dilemma's combat system was quite complex to build, as the the design called for mechanics that had a lot of interesting edge cases when combined. Since the game is multiplayer as well, it was a challenge to determine how to correctly sync combat. <br>In the end, I decided for combat to follow a decentralized authority model, meaning every player is responsible for calculating their own attack / health, and then broadcasting it to other players. This was the simplest way for us to prevent desyncing. The system itself is comprised on 3 main parts: abilities, attacking, and status effects.</p>
+                <image class="game-image inset" src="images/dungeon_dilemma_3.png"></image>
+                <p>Attacking is the simplest part, it calculates damage based on the designer's formula. <br>Status effects (example pictured above) simply apply themselves every frame, whether it be damage, speed reduction, or another debuff. <br>Abilities were by far the most complex to write due to the wide variety of possibilites. They are broadly split into attack based and permanent abilities, the former which alters a character's attack and the latter which changes a stat such as boots giving speed. </p>
             </div>
             <div class="card-footer">
                 <a class="button" href="https://store.steampowered.com/app/4535970/Dungeon_Dilemma/">Play Dungeon Dilemma on Steam!</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top magenta">
+                <h2 class="card-label">Dino Splicers</h2>
+                <a class="card-x">X</a>
+            </div>
+            <div class="card-content">
+                <image class="game-image inset" src="images/dino_splicers_1.png"></image>
+                <p>Role: Programmer</p>
+                <p>Dino Splicers was made for Unijam 2026.<br>It is a turn based combat game where you piece together dinosaurs out of de-fossilized body parts!</p>
+                <image class="game-image inset" src="images/dino_splicers_2.png"></image>
+                <p>Dino Splicers turn based combat is heavily inspired by Honkai: Star Rail's implementation of turn based combat. Even the target selection is the same! It was really fun to implement, since each dinosaur is compromised of multiple parts. This means the stats for the dinosaur are dynamically generated at the start of each battle!</p>
+                <p>Like most turn based games, a queue is used to store turns. We were in a unique situation where we needed a dequeue, but the default one wasn't usable to us since its underlying implementation prevented peeking. So we built our own!</p>
+            </div>
+            <div class="card-footer">
+                <a class="button" href="https://fire05s.itch.io/dinosplicers">Play Dino Splicers! on Itch.io!</a>
             </div>
         </div>
         <div class="card">
@@ -46,10 +67,12 @@
             </div>
             <div class="card-content">
                 <image class="game-image inset" src="images/cetus_1.png"></image>
-                <image class="game-image inset" src="images/cetus_2.png"></image>
                 <p>Role: Team Lead / Programmer</p>
                 <p>Cetus was made for UniJam, a 1 week online game jam. Cetus is a 3d first person puzzle game based on star alignment and perspectives.</p>
-                <p>Cetus' puzzle mechanics were the core of my work on the project. Each level introduces a new mechanic, yet they all tie together into the star constellation system. Level 2 introduces the mechanic of being able to push stars around on a track, and level 3 introduces a star that is able to rotate, of which its connection to other stars depends on. The game utilizes a modular system for checking constellation correctness, and a reusable system for checking if the player's perspective of the constellation aligns with the correct puzzle solution.</p>
+                <p>There are 3 levels which each have a new mechanic that builds on the last.<br>Level 1 (pictured below) introduces you to perspective, requiring you to stand in a specific spot to view the constellation.<br>Level 2 introduces moving stars on rails.<br>Level 3 introduces stars that rotate, changing their connections alongside.</p>
+                <image class="game-image inset" src="images/cetus_2.png"></image>
+                <p>Cetus' puzzle mechanics were the core of my work on the project. I made the puzzles reusable components, allowing for future expansion if needed.<br>The puzzle system for each level first checks the players position and rotation. If both are valid then it checks the stars in the level against a data driven list. The list represents the correct solution, so the puzzle is won if the list matches the puzzle's current state.</p>
+                <image class="game-image inset" src="images/cetus_3.png"></image>
             </div>
             <div class="card-footer">
                 <a class="button" href="https://highonsucrose.itch.io/cetus">Play Cetus on Itch.io!</a>
@@ -61,11 +84,11 @@
                 <a class="card-x">X</a>
             </div>
             <div class="card-content">
-                <image class="game-image inset" src="images/until_last_roll_1.png"></image>
-                <image class="game-image inset" src="images/until_last_roll_2.png"></image>
+                <image class="special-game-image inset" src="images/until_last_roll_1.png"></image>
                 <p>Role: Programmer</p>
-                <p>Until The Last Roll is a 1 room horror game made for Spring 2026 Zotjam!</p>
-                <p>Until The Last Roll comprises of 2 main mechanics: rolling for money on the slot machine and avoiding monsters. I worked on both. Creating the slot machine roll was a mix of programming challenge and design. I implemented many randomness mechanics under the hood to boost the level of satisfaction and keep players spinning. Each wheel rolls slightly off time, and they increase anticipation with small chances of flipping to the next symbol at the end. I also worked on the door monster, one of 3 enemies in the game. The door monster has a unique and complex AI. It also uses a clever trick to imitate the monster being able to peek into the room level. The door monster's AI uses multiple stages, as well as different internal counters. This allows for tuning of the monster's difficulty, such as in the game's bonus modes.</p>
+                <p>Until The Last Roll is a 1 room horror game made for Spring 2026 Zotjam!<br>Until The Last Roll comprises of 2 main mechanics: rolling for money on the slot machine and avoiding monsters. Pictured above is the slot machine used for rolling. I had a lot of fun making the spin as addicting as possible, adding little effects and randomization everywhere to increase the satisfaction of winning and the feeling of almost winning when the final wheel is off by 1 symbol.</p>
+                <image class="game-image inset" src="images/until_last_roll_2.png"></image>
+                <p>I also worked on the door monster (pictued above), one of 3 enemies in the game. The door monster has a unique and complex AI. It also uses a clever trick to imitate the monster being able to peek into the room level. The door monster's AI uses multiple stages, as well as different internal counters. This allows for tuning of the monster's difficulty, such as in the game's bonus modes.</p>
             </div>
             <div class="card-footer">
                 <a class="button" href="https://highonsucrose.itch.io/until-the-last-roll">Play Until The Last Roll on Itch.io!</a>
